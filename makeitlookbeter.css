@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Josefin+Sans:wght@300;400;600&display=swap');
+ 
+/* ── CSS variables ── */
+:root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --deep: #0a0608;
+    --felt: #0d2b1a;
+    --panel: rgba(10, 6, 8, 0.82);
+    --text: #f5ecd7;
+    --red: #b5192c;
+}
+ 
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: 'Josefin Sans', sans-serif;
+    color: var(--text);
+    background: var(--deep);
+}
+ 
+/* ── Full-screen background image ── */
+#backgroundimage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 0;
+    transition: opacity 0.5s ease;
+    filter: brightness(0.55) saturate(1.2);
+}
+ 
+/* dark felt overlay on top of background */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+ 
+/* ── HUD bar (timer + money) ── */
+#startTimer, #EndTimer,
+#timerText, #money {
+    position: fixed;
+    z-index: 20;
+    font-family: 'Josefin Sans', sans-serif;
+}
+ 
+#timerText {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,236,215,0.55);
+    text-transform: uppercase;
+}
+ 
+#money {
+    top: 14px;
+    right: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-shadow: 0 0 18px rgba(201,168,76,0.7);
+}
+ 
+#startTimer, #EndTimer {
+    top: 14px;
+    left: 20px;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 2px;
+}
+#startTimer:hover, #EndTimer:hover {
+    background: var(--gold);
+    color: var(--deep);
+}
+ 
+/* ── Caption ── */
+#caption {
+    position: fixed;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    text-shadow: 0 2px 24px rgba(0,0,0,0.9), 0 0 40px rgba(201,168,76,0.3);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    background: rgba(10,6,8,0.55);
+    padding: 8px 28px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    backdrop-filter: blur(6px);
+}
+ 
+/* ── Reaction image (character portrait) ── */
+@keyframes reactionPop {
+    0%   { transform: translateY(40px) scale(0.85); opacity: 0; }
+    60%  { transform: translateY(-10px) scale(1.04); opacity: 1; }
+    80%  { transform: translateY(4px) scale(0.98); }
+    100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+ 
+#reactionimage {
+    position: fixed;
+    bottom: 0;
+    right: 40px;
+    z-index: 15;
+    height: clamp(180px, 28vh, 320px);
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(0,0,0,0.8));
+}
+ 
+#reactionimage.react {
+    animation: reactionPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+ 
+/* ── Nav buttons (ATM / Slots / Lobby) ── */
+#atmsiene, #slotsiene, #lobby {
+    position: fixed;
+    bottom: 60px;
+    z-index: 25;
+    padding: 14px 36px;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 rgba(201,168,76,0);
+}
+#atmsiene:hover, #slotsiene:hover, #lobby:hover {
+    background: var(--gold);
+    color: var(--deep);
+    box-shadow: 0 0 24px rgba(201,168,76,0.45);
+}
+ 
+#atmsiene  { left: calc(50% - 180px); transform: translateX(-50%); }
+#slotsiene { left: calc(50% + 180px); transform: translateX(-50%); }
+#lobby     { left: 50%;               transform: translateX(-50%); }
+ 
+/* ── Image-button shared styles ── */
+.image-button {
+    position: fixed;
+    z-index: 20;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 0;
+    overflow: hidden;
+    transition: transform 0.2s, filter 0.2s;
+    filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+}
+.image-button:hover {
+    filter: drop-shadow(0 6px 24px rgba(201,168,76,0.5)) brightness(1.1);
+}
+.image-button img {
+    display: block;
+    width: clamp(80px, 10vw, 150px);
+    height: auto;
+}
+ 
+/* ── ATM button ── */
+#atmbutton {
+    left: 22%;
+    top: 52%;
+    transform: translateY(-50%);
+    bottom: unset;
+}
+#atmbutton:hover {
+    transform: translateY(-54%) scale(1.06);
+}
+#atmbutton img {
+    width: clamp(90px, 11vw, 160px);
+}
+ 
+/* ── Slot machine buttons — centered as a group ── */
+#slot1, #slot2, #slot3 {
+    top: 58%;
+    transform: translate(-50%, -50%);
+}
+
+#slot1 { left: calc(50% - 180px); }
+#slot1:hover { transform: translate(-50%, -56%) scale(1.06); }
+
+#slot2 { left: 50%; }
+#slot2:hover { transform: translate(-50%, -56%) scale(1.06); }
+
+#slot3 { left: calc(50% + 180px); }
+#slot3:hover { transform: translate(-50%, -56%) scale(1.06); }
+ 
+/* ── Spin animation ── */
+@keyframes spin {
+    0%   { transform: rotate(0deg)   scale(1);    }
+    50%  { transform: rotate(360deg) scale(1.06); }
+    100% { transform: rotate(720deg) scale(1);    }
+}
+.spin { animation: spin 0.8s ease-in-out; }
+ 
+#slot1:focus img,
+#slot2:focus img,
+#slot3:focus img {
+    animation: spin 0.8s ease-in-out forwards;
+}
+#slot1:focus, #slot2:focus, #slot3:focus {
+    outline: 2px solid rgba(255,255,255,0.7);
+    outline-offset: 4px;
+}
